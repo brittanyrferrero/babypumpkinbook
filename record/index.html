@@ -157,8 +157,8 @@ function renderList() {
   const row = (x) => `<span><span class="label" style="margin:0">Page ${x.page.number} · ${esc(x.page.title)}</span><p>${esc(plain(x.fact.text))}</p></span>`;
   $("#app").innerHTML = `
     <p class="label">Facts to record</p>
-    <h1>Pick a <em>fact</em></h1>
-    <p class="sub">${todo.length ? `${todo.length} fact${todo.length === 1 ? " is" : "s are"} waiting for a voice. Pick 2 or 3 to record. You'll hear it back and can redo it before you submit.` : "Every fact has been recorded. Thank you!"}</p>
+    <h1>Pick some <em>facts</em></h1>
+    <p class="sub">${todo.length ? `${todo.length} fact${todo.length === 1 ? " is" : "s are"} waiting for a voice. Pick 2 or 3 to record. You'll hear each one back and can redo it before you submit.` : "Every fact has been recorded. Thank you!"}</p>
     ${todo.length ? `<div class="list">${todo.map((x) => `<a class="row" href="#/fact/${x.page.number}/${x.fact.stem}">${row(x)}<span class="chev">›</span></a>`).join("")}</div>` : ""}
     ${done.length ? `<p class="label" style="margin-top:2.25rem">Already recorded</p>
     <div class="list done">${done.map((x) => `<div class="row">${row(x)}<span class="meta">${x.fact.recording?.by ? esc(x.fact.recording.by) : ""}</span></div>`).join("")}</div>` : ""}`;
